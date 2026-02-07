@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine?</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: #ffe6f0;
+        height: 100vh;
+        overflow: hidden;
+    }
+    h1 {
+        margin-top: 80px;
+        color: #ff3366;
+    }
+    button {
+        padding: 15px 30px;
+        font-size: 18px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        margin: 20px;
+        position: relative;
+    }
+    #yesBtn {
+        background-color: #ff4d88;
+        color: white;
+    }
+    #noBtn {
+        background-color: #666;
+        color: white;
+        position: absolute;
+    }
+    .gallery img {
+        width: 200px;
+        margin: 10px;
+        border-radius: 10px;
+    }
+    #warning {
+        display: none;
+        margin-top: 20px;
+    }
+</style>
+</head>
+<body>
+<h1>Will you be my Valentine? 💖</h1>
+<button id="yesBtn">Yes ❤️</button>
+<button id="noBtn">No 🙄</button>
+<div id="content"></div>
+<div id="warning">
+    <h2>Don’t mess with me 😼</h2>
+    <img src="https://i.imgur.com/7QKX0hL.png" width="250">
+</div>
+<script>
+let noCount = 0;
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const warning = document.getElementById("warning");
+const content = document.getElementById("content");
+noBtn.addEventListener("mouseover", () => {
+    noCount++;
+    const x = Math.random() * (window.innerWidth - 150);
+    const y = Math.random() * (window.innerHeight - 100);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+    if (noCount > 4) {
+        warning.style.display = "block";
+    }
+});
+yesBtn.addEventListener("click", () => {
+    document.body.innerHTML = `
+        <h1>Yayyy! 💕🥰</h1>
+        <div class="gallery">
+            <img src="https://placekitten.com/300/300">
+            <img src="https://placedog.net/300/300">
+            <img src="https://placekitten.com/301/300">
+            <img src="https://placedog.net/301/300">
+        </div>
+    `;
+});
+</script>
+</body>
+</html>
